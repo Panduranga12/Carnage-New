@@ -3,6 +3,7 @@
 #include <rlbot/BotManager.h>
 
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -119,6 +120,31 @@ int main(int argc, char** argv) {
     } catch (const std::exception& e) {
         std::cerr << "Carnage New startup error: " << e.what() << '\n';
         return EXIT_FAILURE;
+    }
+
+    if (argc > 1 && std::strcmp(argv[1], "--smoke-test") == 0) {
+        Carnage::GameState gs{};
+        gs.ball.pos = { 0.f, 0.f, 93.f };
+        Carnage::PlayerState p0{};
+        p0.carId = 1;
+        p0.team = 0;
+        p0.pos = { 0.f, -2048.f, 17.f };
+        p0.boost = 33.f;
+        p0.isOnGround = true;
+        p0.hasFlipOrJump = true;
+        Carnage::PlayerState p1{};
+        p1.carId = 2;
+        p1.team = 1;
+        p1.pos = { 0.f, 2048.f, 17.f };
+        p1.boost = 33.f;
+        p1.isOnGround = true;
+        p1.hasFlipOrJump = true;
+        gs.players = { p0, p1 };
+        const Carnage::Action a = ctx->policy->InferAction(gs.players[0], gs);
+        std::cout << "Smoke test OK: policy=" << policyPath.string()
+                  << " throttle=" << a.throttle << " steer=" << a.steer
+                  << " boost=" << a.boost << '\n';
+        return EXIT_SUCCESS;
     }
 
     SpawnContext() = ctx;
