@@ -1,0 +1,33 @@
+name: Bob Build Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  bob-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Download bob
+        uses: robinraju/release-downloader@v1
+        with:
+          repository: swz-git/bob
+          latest: true
+          fileName: "bob_*_x86_64-unknown-linux-musl.zip"
+          extract: true
+
+      - run: chmod +x bob && ./bob build bob.toml
+
+      - name: Verify package layout
+        run: |
+          ls -la "bob_build/Carnage New"
+          ls -la "bob_build/Carnage New/x86_64-unknown-linux-gnu"
+          ls -la "bob_build/Carnage New/x86_64-unknown-linux-gnu/000-runtime"
+          ls -la "bob_build/Carnage New/x86_64-pc-windows-msvc"
+          ls -la "bob_build/Carnage New/x86_64-pc-windows-msvc/000-runtime"
+          cat "bob_build/Carnage New/bot.toml"
