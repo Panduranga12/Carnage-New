@@ -88,9 +88,10 @@ void CarnageBot::initialize(
         float bestDistSq = 1e30f;
         for (int j = 0; j < static_cast<int>(pads->size()); j++) {
             if (used[j]) continue;
-            const auto& loc = pads->Get(j)->location();
-            const float dx = loc.x() - BOOST_LOCATIONS[i].x;
-            const float dy = loc.y() - BOOST_LOCATIONS[i].y;
+            const auto* loc = pads->Get(j)->location();
+            if (!loc) continue;
+            const float dx = loc->x() - BOOST_LOCATIONS[i].x;
+            const float dy = loc->y() - BOOST_LOCATIONS[i].y;
             const float distSq = dx * dx + dy * dy;
             if (distSq < bestDistSq) {
                 bestDistSq = distSq;
