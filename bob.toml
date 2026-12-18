@@ -1,6 +1,6 @@
 [[config]]
 project_name = "Carnage New"
-bot_configs = ["carnage.bot.toml"]
+bot_configs = ["src/bot.toml"]
 
 [config.builder_config]
 builder_type = "pyinstaller"

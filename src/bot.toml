@@ -4,8 +4,8 @@
 name = "Carnage New"
 logo_file = "logo.png"
 loadout_file = "loadout.toml"
-run_command = "venv\\Scripts\\python.exe bot.py"
-run_command_linux = "venv/bin/python bot.py"
+run_command = "..\\venv\\Scripts\\python.exe bot.py"
+run_command_linux = "../venv/bin/python bot.py"
 agent_id = "vfxjamer/carnage-new/v1"
 
 [details]

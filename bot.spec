@@ -1,10 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 a = Analysis(
-    ['bot.py'],
-    pathex=['.'],
+    ['src/bot.py'],
+    pathex=['src'],
     binaries=[],
-    datas=[('POLICY.lt', '.')],
+    datas=[('src/POLICY.lt', '.')],
     hiddenimports=['timeit', 'pickletools', 'uuid', 'unittest.mock', 'ctypes.wintypes'],
     hookspath=[],
     hooksconfig={},
