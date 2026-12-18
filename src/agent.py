@@ -1,11 +1,17 @@
 import os
 import sys
+from pathlib import Path
 import numpy as np
 
 try:
     import torch
 except ImportError:
-    sys.path.insert(0, "../../torch-archive")
+    _candidates = ["../../torch-archive"]
+    if getattr(sys, "frozen", False):
+        _candidates.append(str(Path(sys.executable).resolve().parents[2] / "torch-archive"))
+    for _torch_dir in _candidates:
+        if os.path.isdir(_torch_dir) and _torch_dir not in sys.path:
+            sys.path.insert(0, _torch_dir)
     import torch
 
 from discrete_policy import CarnageLitePolicy
