@@ -1,0 +1,7 @@
+[[config]]
+project_name = "Carnage New"
+bot_configs = ["carnage.bot.toml"]
+
+[config.builder_config]
+builder_type = "pyinstaller"
+entry_file = "bot.spec"
