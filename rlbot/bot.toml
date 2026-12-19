@@ -11,7 +11,7 @@ agent_id = "vfxjamer/carnage-new/v1"
 [details]
 description = "Carnage-Lite [Diamond] — a toned-down checkpoint of Carnage-Lite built for the public Botpack. Plays on the ground and in the air in 1v1s."
 fun_fact = "Tuned down for the public Botpack and runs natively in C++ against the shared LibTorch runtime."
-source_link = "https://github.com/Panduranga12/Carnage-New"
+source_link = "https://github.com/vfxjam3r/Carnage-New"
 developer = "vfxjamer"
 language = "C++"
 tags = ["1v1"]
